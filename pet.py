@@ -1,3 +1,5 @@
+import random
+import time
 class Pets:
     def __init__(self, name, hunger_shown, hunger_hidden, joy, budget, pocket=[]):
         self.name = name
@@ -9,12 +11,13 @@ class Pets:
     def newpet(self, name, hunger_shown, hunger_hidden, joy, budget, pocket=[]):
         x = Pets(self, name, hunger_shown, hunger_hidden, joy, budget, pocket=[])
         return x
-    def food(self):
+    def system(self):
         feed_counter = 0
-        while True:
-            print(Terrence.hunger_shown, Terrence.hunger_hidden, Terrence.budget)
-            #print(Eoin.hunger_shown, Eoin.hunger_hidden, Eoin.budget)
-            ask = int(input(f"buy food 4 ur {self.name} \n 1. Yes \n 2. No \n"))
+        feed = 1
+        while feed != 3:
+            print(Terrence.joy, Terrence.hunger_shown, Terrence.hunger_hidden, Terrence.budget)
+            #print(Eoin.joy, Eoin.hunger_shown, Eoin.hunger_hidden, Eoin.budget)
+            ask = int(input(f"buy food 4 ur {self.name} \n 1. Yes \n 2. No \n 3. Play time \n"))
             if self.hunger_shown < 0 or self.hunger_shown == 0:
                 print(f"ur {self.name} starved u monster, they ate {feed_counter} times")
                 return
@@ -39,11 +42,39 @@ class Pets:
                 elif self.hunger_hidden < 0 or self.hunger_hidden == 0:
                     self.hunger_shown -= 10
                     print(f"no food for {self.name}, -10 hunger")
-    def play(self):
-        while True:
-            ask = int(input(f"how do u wanna play w ur {self.name}? \n 1. fetch \n 2. go on a walk \n 3. teach a trick"))
+            elif ask==3:
+                feed = 3
+        play = 1
+        while play != 3:
+            print(Terrence.joy, Terrence.hunger_shown, Terrence.hunger_hidden, Terrence.budget)
+            #print(Eoin.joy, Eoin.hunger_shown, Eoin.hunger_hidden, Eoin.budget)
+            ask = int(input(f"how do u wanna play w ur {self.name}? \n 1. fetch \n 2. go on a walk \n 3. teach a trick \n"))
+            number = random.randint(1, 100)
             if ask == 1:
-Terrence = Pets("Terrence", 50, 0, 100, 200, [])
+                if number > 25:
+                    if self.joy > 99:
+                        print(f"your {self.name} is tired, they want to eat")
+                        feed = 1
+                        play = 3
+                    elif self.joy < 100:
+                        print(f"ur {self.name} had a fun time, +5 happiness")
+                        self.joy += 5
+                elif number < 25:
+                    print(f"your {self.name} didnt like playing, -10 happiness")
+                    self.joy -= 10
+                elif number == 25:
+                    print(f"ur {self.name} got ran over by a truck, they died :sob:")
+                    print("game over")
+                    print("heres your pet's stats :")
+                    print(f"name = {self.name} \nhunger = {self.hunger_shown} \nhappiness = {self.joy} \nmoney = {self.budget} \nwhats in their pocket = {self.pocket}")
+                    return
+            elif ask == 2:
+                if number > 10:
+                    print(f"ur {self.name} loved the walk, +3 happiness")
+                elif number < 10:
+                    print(f"ur {self.name} had a fun time, +5 happiness")
+
+Terrence = Pets("Terrence", 50, 0, 50, 200, [])
 Eoin = Pets("owen", 200, 90, 0, 2, [])
-#Eoin.food()
-Terrence.food()
+#Eoin.system()
+Terrence.system()
